@@ -12,14 +12,29 @@
 \contentsline {chapter}{\numberline {Chapitre 4}Matériel et Méthodes}{12}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Logiciels}{12}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Modélisation statistique}{12}{section.4.2}%
-\contentsline {chapter}{\numberline {Chapitre 5}Premiers indices --- Analyse exploratoire}{13}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Utiliser R}{13}{section.5.1}%
-\contentsline {chapter}{\numberline {Chapitre 6}Mise à l'épreuve --- Modélisation}{15}{chapter.6}%
-\contentsline {section}{\numberline {6.1}La droite de régression linéaire : un premier exemple}{15}{section.6.1}%
-\contentsline {chapter}{\numberline {Chapitre 7}Interprétation --- Résolution de l'enquête}{16}{chapter.7}%
-\contentsline {chapter}{\numberline {Chapitre 8}Conclusion --- Verdict}{17}{chapter.8}%
-\contentsline {chapter}{Bibliographie}{18}{chapter*.5}%
-\contentsline {chapter}{Annexes}{19}{chapter*.7}%
-\contentsline {section}{\textbf {Codes}}{19}{section*.8}%
-\contentsline {subsubsection}{\textbf {Annexe 3.1} : Code Python de traitement des données}{19}{section*.9}%
-\contentsline {section}{\textbf {Tables}}{20}{section*.10}%
+\contentsline {chapter}{\numberline {Chapitre 5}Premiers indices --- Analyse exploratoire}{14}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Taille de l'échantillon et statistiques descriptives globales}{14}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Distribution globale du niveau de criminalité}{15}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Différences régionales de criminalité}{16}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Comparaison synthétique entre 2017 et 2023}{17}{section.5.4}%
+\contentsline {chapter}{\numberline {Chapitre 6}Mise à l'épreuve --- Relations entre variables}{18}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Corrélation entre le PIB et la criminalité}{18}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Corrélation entre le chômage et la criminalité}{19}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Corrélation entre l'IDH et la criminalité}{20}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Corrélation entre l'urbanisation et la criminalité}{21}{section.6.4}%
+\contentsline {chapter}{\numberline {Chapitre 7}Lecture géographique --- Cartes du monde}{22}{chapter.7}%
+\contentsline {chapter}{\numberline {Chapitre 8}Vérification des hypothèses --- Modélisation statistique}{25}{chapter.8}%
+\contentsline {section}{\numberline {8.1}ANOVA selon l'année}{25}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Régression linéaire simple : effet de l'IDH}{25}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Régression linéaire multiple}{26}{section.8.3}%
+\contentsline {chapter}{\numberline {Chapitre 9}Interprétation --- Résolution de l'enquête}{28}{chapter.9}%
+\contentsline {chapter}{\numberline {Chapitre 10}Conclusion --- Verdict}{29}{chapter.10}%
+\contentsline {chapter}{\numberline {Chapitre 11}Bibliographie}{30}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Références méthodologiques}{30}{section.11.1}%
+\contentsline {chapter}{Annexes}{31}{chapter*.6}%
+\contentsline {section}{\textbf {Codes}}{31}{section*.7}%
+\contentsline {subsubsection}{\textbf {Annexe 3.1} : Code Python de traitement des données}{31}{section*.8}%
+\contentsline {section}{\numberline {11.2}Analyses supplémentaires}{33}{section.11.2}%
+\contentsline {subsubsection}{IDH par région}{33}{section*.9}%
+\contentsline {subsubsection}{Régression linéaire simple : chômage}{34}{section*.10}%
+\contentsline {subsubsection}{Annexe 8.2 : Ajustement linéaire pour la régression}{34}{section*.11}%

@@ -5,7 +5,7 @@ author:
 - 'Allaali Narjis,'
 - 'Bouguima Kawthar,'
 - 'Taghnakt Myriam'
-date: "09 avril 2026"
+date: "29 avril 2026"
 output:
   pdf_document:
     fig_caption: yes
@@ -36,15 +36,28 @@ bibliography: references.bib
 coursecode: TV15MI-TV25MI
 csl: iso690-author-date-fr-no-abstract.csl
 Acknowledgements:
-- Nos plus sincères remerciements vont à notre encadrant pédagogique pour les conseils
-  avisés sur notre travail.
-- Nous remercions aussi ...
+- Nous adressons nos plus sincères remerciements à nos encadrantes pédagogique Sandra Bringay ainsi que Marine Demangeot pour leurs conseils avisés, disponibilité et retours tout au long de ce projet. 
+
+- Nous remercions également les enseignants de l'UFR 6 pour les outils méthodologiques et techniques transmis. 
+
+- Par la même occasion, nous remercions les membres du groupe pour leur implication et leur collaboration tout au long de ce travail. 
+
+- Enfin, nous remercions également nos familles et nos proches pour leur soutien, leurs encouragements et leurs retours, qui ont contribué, directement ou indirectement, à l’amélioration de ce projet.
+
 biblio-style: elsarticle-harv
 session: 2026
 team: InvestigationData
-groupeTD : TD2
-Abstract: L'image ci-dessous vous donne quelques conseils pour rédiger un bon résumé.\newline
-  ![](good-abstract.png){width=10cm height=10cm}
+groupeTD: TD2
+Abstract:
+- La criminalité organisée constitue un phénomène mondial complexe aux conséquences économiques, sociales et institutionnelles majeures. Comprendre les facteurs susceptibles d’influencer son intensité représente un enjeu important pour l’analyse des dynamiques d'un pays et de stabilité entre pays.
+
+- Plusieurs travaux suggèrent que certains facteurs socio-économiques, tels que le niveau de richesse, le développement humain ou l’urbanisation, pourraient être liés à la criminalité organisée, mais leur influence claire reste encore discutée.
+
+- Dans ce projet, nous étudions dans quelle mesure certains indicateurs socio-économiques influencent le niveau de criminalité organisée à l’échelle internationale. Pour cela, nous avons construit une base de données relationnelle à partir de plusieurs sources internationales couvrant 155 pays pour deux années, 2017 et 2023, et intégrant des variables telles que le PIB par habitant, le taux de chômage, l’Indice de Développement Humain (IDH), le taux d’urbanisation et un indice de criminalité organisée.
+
+- Nos résultats montrent que l’Indice de Développement Humain présente une association négative significative avec la criminalité organisée, alors que le taux de chômage ne montre pas de relation significative dans notre échantillon. Les analyses mettent également en évidence des contrastes régionaux marqués et un pouvoir explicatif modéré du modèle de régression (R² environ 16%), suggérant que de nombreux autres facteurs interviennent.
+
+- Ces résultats suggèrent que la criminalité organisée relève d’un phénomène multifactoriel plus complexe, dans lequel le développement humain constitue néanmoins une dimension centrale pour mieux comprendre les différences observées entre pays.
 always_allow_html: true
 ---
 
@@ -60,13 +73,13 @@ Au cours des dernières années, la criminalité organisée est devenue un enjeu
 
 \bigskip
 
-Dans le cadre de ce projet, Narjis, Kawthar, Myriam ainsi que Younes ont été missionnés par INTERPOL (a modifier en cas de non droit) afin de mener une enquête sur les causes de la criminalité à l’échelle mondiale. Cette mise en situation permet d’aborder l’analyse de manière concrète, en mobilisant des données réelles pour répondre à une problématique actuelle.
+Dans le cadre de ce projet, Narjis, Kawthar, Myriam ainsi que Younes ont été missionnés par INTERPOL afin de mener une enquête sur les causes de la criminalité à l’échelle mondiale. Cette mise en situation permet d’aborder l’analyse de manière concrète, en mobilisant des données réelles pour répondre à une problématique actuelle.
 
 \bigskip
 
 \begin{center}
 
-\textbf{Dans quelle mesure les facteurs socio-économiques influencent-ils le taux de criminalité organisée entre pays a l'échelle l'internationale (2017/2023)?}
+\textbf{Dans quelle mesure les facteurs socio-économiques influencent-ils le taux de criminalité organisée entre pays a l'échelle l'internationale entre 2017 et 2023?}
 
 \end{center}
 \medskip
@@ -86,10 +99,10 @@ Ce projet s’inscrit dans le cadre des enseignements de bases de données (TE43
 \medskip
 
 | Nom | Statut et id | Missions principales |
-|----|----|----|
+|------------------------|------------------------|------------------------|
 | ABBASSI Younes | Étudiant n°22401320 | Responsable de la table PAYS (création, harmonisation, contrôles SQL) et co-responsable des analyses descriptives R sur la répartition des pays. |
 | ALLAALI Narjis | Étudiante n°22313109 | Responsable de la table INDICATEURS année 2 et des comparaisons temporelles (SQL + préparation des données) et co-responsable des analyses R comparatives. |
-| BOUGUIMA Kawthar | Étudiante n°22303487 | Responsable de la table CRIMINALITÉ et de la table finale d’analyse (jointures SQL) et co-responsable des analyses R (corrélations et régressions). |
+| BOUGUIMA Kawthar | Étudiante n°22303487 | Responsable de la rédaction et structuration du rapport, de la table CRIMINALITÉ et de la table finale d’analyse (jointures SQL) et co-responsable des analyses R (corrélations et régressions). |
 | TAGHNAKT Myriam | Étudiante n°22403737 | Responsable de la table INDICATEURS année 1 (collecte, nettoyage, intégration SQL) et co-responsable des analyses statistiques R et corrélations. |
 
 # Collecte des preuves — Les données
@@ -164,7 +177,7 @@ Ces données permettent d’analyser les liens entre **indicateurs socio-économ
 Table 2.1 : Pays (156 x 3)
 
 | nom_colonne | Type | Signification | Caractéristiques |
-|----|----|----|----|
+|------------------|------------------|------------------|------------------|
 | id_pays | CHAR(3) | Code ISO | Clé étrangère |
 | annee | INT | Année d'enregistrement des données | Non unique |
 | indice_criminalite | FLOAT | Indice de criminalité | Allant de 1 à 10 |
@@ -180,7 +193,7 @@ Table 2.2 : Criminalité (311 x 3)
 Table 2.3 : Indicateurs (311 x 6)
 
 | nom_colonne  | type    | Signification                       | Caractèristique   |
-|--------------|---------|-------------------------------------|-------------------|
+|------------------|------------------|-------------------|------------------|
 | id_pays      | CHAR(3) | Code ISO                            | Clé etrangère     |
 | année        | INT     | Année d'observation                 | Non unique        |
 | PIB          | FLOAT   | Produit interieur brut par habitant | Valeurs positives |
@@ -447,7 +460,6 @@ Cette requête utilise une sous-requête pour sélectionner les pays à forte cr
 **Quelles régions comptent plus de 2 pays avec un IDH faible ?**
 
 \medskip
-\medskip
 
 
 ``` sql
@@ -507,7 +519,7 @@ Table: Displaying records 1 - 10
 |Côte d'Ivoire             |        6.15| 4690.180|
 |Cameroun                  |        6.31| 3767.430|
 
-Cette requête permet d’identifier les pays qui cumulent faibles ressources économiques et criminalité élevée. Elle met en évidence des situations de vulnérabilité.
+Cette requête permet d’identifier les pays qui cumulent faibles ressources économiques et criminalité élevée. On émet l’hypothèse que cette requête met en évidence des situations de vulnérabilité.
 
 **Quels pays apparaissent plusieurs fois avec forte criminalité et chômage élevé ?**
 
@@ -536,7 +548,7 @@ Table: 8 records
 |Soudan         |      2|
 |Syrie          |      2|
 
-Cette requête identifie les pays qui cumulent plusieurs années de forte criminalité et de chômage élevé, ce qui met en évidence des situations critiques durables.###A MODIFIER ON NE MET PAS EN EVIDENCE ON EMET UNE HYPOTHESE
+Cette requête identifie les pays qui cumulent plusieurs années de forte criminalité et de chômage élevé, ce qui pourrait révéler des situations critiques durables.
 
 **Quels sont les pays dont la criminalité organisée est supérieure à la moyenne de leur région ?**
 
@@ -586,159 +598,355 @@ Cette méthode nous a également permis de nous entraîner à manipuler les donn
 
 ## Logiciels
 
-Lister tous les logiciels utilisés pour la partie statistique du rapport (et également ceux pour gérer et communiquer entre les membres du projet s'il y en a en particulier)
+Dans le cadre de ce projet, plusieurs outils informatiques ont été utilisés aux fins de la gestion de données, d'analyse statistique reproductible ainsi qu’un travail collaboratif efficace
 
 \medskip
 
-R (ou Python) est le logiciel à privilégier pour la Science des Données. Pour assurer une reproductibilité maximale, vous devriez utiliser R Markdown (ou un Notebook Jupyter, et éventuellement un outil de gestion des versions tel que `Git`), par exemple via Google Colab ou RStudio dans les nuages. Évitez d'utiliser Word!
+**Outils de gestion des données**
 
-\bigskip
+La base de données a été construite et manipulée à l’aide de **`MySQL`**, via l’interface graphique **`phpMyAdmin (version 5.7.24)`**, qui permet la création des tables, la définition des clés primaires et étrangères, ainsi que l’exécution des requêtes SQL. L’environnement **`MAMP (version 5.0.6)`** a également été utilisé afin de mettre en place un serveur local, facilitant l’accès à phpMyAdmin et la gestion de la base de données.
 
-Il est de votre responsabilité de donner les versions des logiciels que vous utilisez, ainsi que de donner des informations techniques sur l'ordinateur qui vous a servi pour les analyses (système d'exploitation, vitesse du processeur, etc.). Penser à fournir des citations pour les logiciels utilisés, par exemple \footnote{L'entrée BibTeX ajoutée dans le fichier \texttt{references.bib} a été obtenue grâce à la commande  \texttt{citation(package = "tidyverse")} tapée dans la console de R.}.
+Les données initiales ont été préalablement nettoyées et structurées au format CSV, ce qui a simplifié leur importation dans la base de données.
+
+\medskip
+
+**Outils d’analyse statistique**
+
+L’analyse des données a été réalisée avec le logiciel **`R (version 4.5.2)`**, via l’environnement de développement **`RStudio (version 2026.01.0)`**.
+
+Afin d’assurer la reproductibilité des analyses, nous avons utilisé **R Markdown**, qui permet d’intégrer dans un même document le code, les résultats et les commentaires.
+
+\medskip
+
+**Outils de collaboration**
+
+Le travail en groupe a été organisé à l’aide de :
+
+-   **`Git (version 2.53.0)`** et **`GitHub`**[^1], pour la gestion de versions du code et la collaboration (push, pull, suivi des modifications)
+
+-   **`Google Drive (version 123.0)`**, pour le partage des documents et le stockage des fichiers intermédiaires (notamment les requêtes SQL en cours d’élaboration)
+
+[^1]: Projet disponible sur le repository suivant : <https://github.com/aka7ne/projet_DataInvestigation>
+
+\medskip
+
+**Environnement technique**
+
+Les analyses ont été réalisées sur des ordinateurs personnels disposant des caractéristiques suivantes :
+
+-   Système d’exploitation : Windows 11
+
+-   Processeur : Intel Core i5
+
+-   Mémoire RAM : 16go
 
 ## Modélisation statistique
 
-Quels outils ou méthodes de statistiques allez-vous utiliser? Donner des équations mathématiques s'il y a lieu et lister les éventuels présupposés («assumptions» en anglais) que vous devez faire sur les données afin d'utiliser ces outils ou méthodes (*e.g.*, normalité, absence de valeurs aberrantes, etc.).
+Nous avons utilisé différentes méthodes statistiques afin d’analyser les liens entre les variables socio-économiques et le niveau de criminalité organisée.
 
-Il est également bon d'indiquer quelles sont les avantages et les limites de ces méthodes.
+Dans un premier temps, afin d’étudier les relations entre variables quantitatives (PIB, chômage, IDH, urbanisation) et la criminalité, nous avons utilisé le coefficient de corrélation linéaire de Pearson.
 
-Vous pourrez consulter avec profit les Chapitre 11--13 du livre sur R :
+Ensuite, pour analyser l’influence de variables qualitatives telles que la région ou l’année sur le niveau de criminalité, nous avons utilisé une analyse de la variance (ANOVA).
 
-<http://biostatisticien.eu/springeR/livreR.pdf>
+Enfin, afin d’expliquer la criminalité en fonction de plusieurs facteurs simultanément, nous avons utilisé un modèle de régression linéaire multiple.
 
 # Premiers indices — Analyse exploratoire
 
-Toute étude impliquant des données doit **obligatoirement** inclure une analyse exploratoire préalable. Celle-ci permet de mieux comprendre l'information contenue dans les données.
+Dans un premier temps, une analyse exploratoire des données a été réalisée, comprenant : des statistiques descriptives (moyenne, médiane, variance) des visualisations graphiques (histogrammes, boxplots, nuages de points)
 
-Il faut produire de nombreux résumés graphiques (*e.g.*, histogrammes, nuages de points, boxplots, etc.) et numériques (*e.g.*, médiane, moyenne, variance, etc.). Ainsi, il faut faire une analyse descriptive uni- et bivariée systématique de toutes les variables du jeu de données. Puis, il faut uniquement conserver les plus pertinents (les autres pouvant être gardés en Annexe), c'est-à-dire ceux qui permettront de dégager des éléments de réponse pour la question de recherche envisagée. Chaque figure et tableau doit être commenté. Mais il ne faut pas extrapoler et dire des choses qui ne sont pas visibles dans ces graphiques ou tableaux. Pour chaque analyse, vous pourrez préciser le nombre d'individus/ d'unités statistiques concernés au total.
+Cette étape permet de mieux comprendre la distribution des variables et d’identifier d’éventuelles anomalies. Pour cela, plusieurs packages R\footnote{Les packages utilisés (ggplot2, ggpubr et dplyr) ont été installés via la commande install.packages(c("ggplot2", "ggpubr", "dplyr")), puis chargés dans l’environnement R à l’aide de library().} ont été mobilisés pour la réalisations des graphiques.
 
-Vous pourrez consulter avec profit le Chapitre 9 du livre sur R :
+## Taille de l’échantillon et statistiques descriptives globales {.fragile}
 
-<http://biostatisticien.eu/springeR/livreR.pdf>
+\bigskip
 
-## Utiliser R {.fragile}
-
-Il est facile d'inclure des codes R dans votre rapport, qui seront exécutés à la volée (*i.e.*, lors de la traduction de votre fichier `Rmd` en fichier `PDF` ou `DOC`). Par exemple:
-
-
-``` r
-boxplot(cars, col = c("#5975a4", "#cc8963"))
-```
-
-\begin{figure}
-
-{\centering \includegraphics[width=7cm]{scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-10-1} 
-
-}
-
-\caption{\label{fig:boxplots}Deux boxplots.}\label{fig:unnamed-chunk-10}
-\end{figure}
-
-``` r
-colMeans(cars)
-```
 
 ```
-## speed  dist 
-## 15.40 42.98
+## [1] 155
 ```
 
-Les lignes de code ne doivent pas dépasser dans la marge de droite. Ainsi on pourrait remplacer le chunk ci-dessous:
 
 
-``` r
-boxplot(cars, main = "Un titre qui est vraiment beaucoup trop long et qui dépasse dans la marge de droite")
-```
+Table: Répartition des pays par région
 
-\begin{figure}
+|Region                        | Nombre_de_pays|
+|:-----------------------------|--------------:|
+|Afrique australe              |             12|
+|Afrique centrale              |             10|
+|Afrique de l'Est              |              7|
+|Afrique de l'Ouest            |             15|
+|Afrique du Nord               |              6|
+|Amérique du Nord              |              3|
+|Amérique du Sud               |             11|
+|Asie centrale et Caucase      |              8|
+|Asie de l'Est                 |              4|
+|Asie de l'Ouest               |             12|
+|Asie du Sud                   |              7|
+|Asie du Sud-Est               |              9|
+|Australie et Nouvelle-Zélande |              2|
+|Caraïbes et Amérique centrale |             11|
+|Europe centrale et orientale  |             13|
+|Europe de l'Ouest             |              9|
+|Europe du Nord                |              8|
+|Europe du Sud                 |              6|
+|Mélanésie                     |              2|
 
-{\centering \includegraphics[width=7cm]{scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-11-1} 
-
-}
-
-\caption{Pas super.}\label{fig:unnamed-chunk-11}
-\end{figure}
-
-par celui-ci:
-
-\tiny
+La base de données comprend 155 pays ce qui permet une analyse représentative à l’échelle internationale. Les pays sont répartis dans plusieurs régions du monde, avec une représentation plus importante de l’Afrique et de l’Asie, tandis que d’autres régions comme l’Amérique du Nord et l’Océanie sont moins représentée.
 
 
-``` r
-boxplot(cars, 
-        main = "Un titre qui est vraiment beaucoup trop long\n mais qui ne dépasse plus dans la marge de droite")
-```
+Table: Mesures descriptives
 
-\begin{figure}
+|Variable     |  Moyenne|  Mediane|     Variance| Minimum|   Maximum|
+|:------------|--------:|--------:|------------:|-------:|---------:|
+|Criminalité  |     5.26|     5.15|         1.26|    2.36|      8.15|
+|PIB          | 25049.83| 14648.35| 695241475.47|  791.39| 150508.00|
+|Chômage      |     7.20|     5.24|        33.46|    0.13|     35.09|
+|IDH          |     0.72|     0.75|         0.03|    0.35|      0.97|
+|Urbanisation |    60.87|    62.93|       466.20|   13.53|    100.00|
 
-{\centering \includegraphics[width=7cm]{scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-12-1} 
+Les statistiques globales montrent une forte hétérogénéité, en particulier pour le PIB et l’urbanisation. Le niveau de criminalité présente lui aussi une dispersion notable, ce qui justifie l’étude de ses liens avec les facteurs socio-économiques.
 
-}
+\bigskip
 
-\caption{Déjà mieux.}\label{fig:unnamed-chunk-12}
-\end{figure}
+## Distribution globale du niveau de criminalité
 
-\normalsize
 
-où l'on a:
+\includegraphics[width=0.49\linewidth]{scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-12-1} \includegraphics[width=0.49\linewidth]{scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-12-2} 
 
--   utilisé la commande \LaTeX `\tiny` pour changer la taille de la police (suivi de de `\normalsize` pour revenir à la taille normale),
--   mis l'instruction `main = ...` sur la deuxième ligne,
--   utilisé `\n` pour afficher le titre sur deux lignes.
+La majorité des observations se situe entre 4 et 6, ce qui suggère que les niveaux de criminalité les plus extrêmes restent minoritaires dans l’échantillon.
 
-\vspace{3em}
+## Différences régionales de criminalité
 
-**Remarques** : Contrairement aux graphiques précédents, nous vous demandons, pour effectuer les graphiques, d'utiliser le package `ggplot2`. Voir <https://juba.github.io/tidyverse/08-ggplot2.html> pour une courte introduction.
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-13-1.pdf)<!-- --> ![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-13-2.pdf)<!-- --> 
 
-# Mise à l’épreuve — Modélisation
+Les niveaux de criminalité ne sont pas homogènes selon les régions. Certaines régions, comme l’Asie du Sud-Est ou certaines zones africaines, présentent des niveaux moyens plus élevés, tandis que d’autres, notamment en Europe du Nord ou en Océanie, apparaissent globalement moins exposées. Cela suggère que le contexte géographique doit être pris en compte.
 
-Dans cette partie, vous pourrez utiliser les outils et méthodes vus au semestre précédent pour analyser les liens entre les variables.
+## Comparaison synthétique entre 2017 et 2023
 
-Pour cela, vous pourrez utiliser les tests du $\chi^2$, test du coefficient de corrélation linéaire, test d'Anova, la droite de régression linéaire.
 
-Vous pourrez également proposer des modèles pour faire du clustering (k-means, CAH), de la classification (K plus proches voisins par exemple) comme vu en Science des données 1.
+Table: Moyenne indicateurs par années
 
-## La droite de régression linéaire : un premier exemple
+| annee|  moy_PIB| moy_chomage|   moy_IDH| moy_urbanisation|
+|-----:|--------:|-----------:|---------:|----------------:|
+|  2017| 20852.73|    7.537877| 0.7041871|         59.89923|
+|  2023| 29246.93|    6.861323| 0.7394452|         61.84792|
 
-Si on souhaite expliquer les variations d'une variables réponse $Y$ en fonction d'un certain nombre de prédicteurs $x_1,\ldots,x_p$, on peut utiliser un modèle de régression linéaire simple ($p=1$) ou multiple ($p>1$)
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-15-1.pdf)<!-- --> 
+
+Les moyennes des indicateurs socio-économiques évoluent légèrement entre 2017 et 2023, mais ces évolutions restent globalement modérées à l’échelle de l’échantillon. En revanche, la comparaison du niveau de criminalité entre les deux années permet de vérifier si une différence globale apparaît dans le temps.
+
+# Mise à l’épreuve — Relations entre variables
+
+## Corrélation entre le PIB et la criminalité
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-16-1.pdf)<!-- --> 
+
+Une corrélation négative est observée entre le PIB et la criminalité, ce qui suggère que les pays les plus riches tendent à présenter des niveaux de criminalité plus faibles.
+
+## Corrélation entre le chômage et la criminalité
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-17-1.pdf)<!-- --> 
+
+En 2017 comme en 2023, la corrélation entre le taux de chômage et la criminalité est très faible et non significative. Les résultats ne permettent donc pas de mettre en évidence une relation linéaire claire entre ces deux variables dans notre échantillon.
+
+## Corrélation entre l’IDH et la criminalité
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-18-1.pdf)<!-- --> 
+
+En 2017 comme en 2023, on observe une corrélation négative modérée et statistiquement significative entre l’IDH et la criminalité. Cela suggère que les pays ayant un niveau de développement humain plus élevé tendent à présenter un niveau de criminalité organisée plus faible.
+
+## Corrélation entre l’urbanisation et la criminalité
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-19-1.pdf)<!-- --> 
+
+Le taux d’urbanisation présente une corrélation négative faible mais significative avec la criminalité. Cette relation reste cependant moins marquée que celle observée pour l’IDH.
+
+# Lecture géographique — Cartes du monde
+
+Afin de compléter l’analyse, plusieurs cartes\footnote{Les cartes ont été réalisées à l’aide des packages sf, rnaturalearth et rnaturalearthdata, installés via install.packages(c("sf", "rnaturalearth", "rnaturalearthdata")), puis chargés avec library().} ont été réalisées pour visualiser la criminalité en 2023, son évolution entre 2017 et 2023, ainsi que la répartition de l’IDH à l’échelle mondiale.
+
+**Carte de la criminalité en 2023**
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-20-1.pdf)<!-- --> 
+
+La carte de 2023 met en évidence de fortes disparités spatiales, certaines régions du monde apparaissant plus exposées à la criminalité organisée que d’autres.
+
+\newpage
+
+**Carte de l’évolution de la criminalité entre 2017 et 2023**
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-21-1.pdf)<!-- --> 
+
+La carte de variation permet d’identifier les pays dans lesquels la criminalité a augmenté ou diminué entre 2017 et 2023, montrant que les évolutions ne sont pas uniformes à l’échelle mondiale.
+
+\newpage
+
+**Carte de l’IDH en 2023**
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-22-1.pdf)<!-- --> 
+
+La carte de l’IDH montre une géographie du développement relativement contrastée, qui peut être rapprochée de celle de la criminalité.
+
+# Vérification des hypothèses — Modélisation statistique
+
+## ANOVA selon l’année
+
+
+Table: Statistiques du test d'ANOVA
+
+|  F_value|   p_value|
+|--------:|---------:|
+| 2.143793| 0.1441675|
+
+**Hypothèse nulle** H0​ : le niveau moyen de criminalité organisée est identique entre 2017 et 2023.\
+
+L’ANOVA réalisée sur la variable criminalite en fonction de l’année conduit à une statistique de Fisher\footnote{La statistique de Fisher est définie par : $$F = \frac{\text{variance inter}}{\text{variance intra}}$$Les hypothèses du test (normalité des résidus, homogénéité des variances et indépendance des observations) ont été vérifiées.} de 2,144, associée à une p-value de 0,144. Au seuil de 5 %, cette p-value étant supérieure à 0,05, on ne rejette pas l’hypothèse H0.
+
+Ainsi les résultats montrent qu’il n’y a pas de différence significative du niveau moyen de criminalité organisée entre 2017 et 2023. Cela suggère une certaine stabilité, même si des variations peuvent exister selon les régions ou les facteurs socio-économiques.
+
+## Régression linéaire simple : effet de l’IDH
+
+
+Table: Erreur quadratique moyenne et autres statistiques
+
+| Variance_Y|     EQM|p_value_IDH      |
+|----------:|-------:|:----------------|
+|   1.264029| 1.12497|0.00000000356922 |
+
+On calcule ensuite avec la formule du cours d'Analyse exploratoire des données 2
 
 $$
-Y_i = \beta_0 + \beta_1 x_{1i} + \cdots +\beta_p x_{pi} + \epsilon_i, \qquad i=1,\ldots,n.
-$$ où l'on présuppose que les $\epsilon_i$ sont i.i.d. $N(0,1)$ pour tout $i=1,\ldots,n$ ($n$ étant la taille de l'échantillon).
+R^2 = 1 - \frac{{\text{EQM}}}{\sigma^2_Y}
+$$
 
-Vous pourrez toujours consulter avec profit les Chapitre 11--13 du livre sur R :
 
-<http://biostatisticien.eu/springeR/livreR.pdf>
+|        R2|
+|---------:|
+| 0.1100126|
 
-Ces chapitres détaillent l'utilisation de certains tests et modèles sous `R`.
+La régression simple montre que l’IDH est négativement associé à la criminalité. Cela suggère que les pays ayant un niveau de développement humain plus élevé tendent à présenter une criminalité organisée plus faible. Le coefficient de détermination R² indique que l’IDH explique environ 11 % des variations observées de la criminalité. Le pouvoir explicatif du modèle reste donc limité, ce qui suggère que d’autres facteurs jouent un rôle important
+
+Concernant le taux de chômage, la [corrélation observée](#regChomage) avec la criminalité est faible.
+
+## Régression linéaire multiple
+
+On utilise ici le modèle de régression linéaire multiple
+
+$$ Y_i = \beta_0 + \beta_1 \text{PIB}_i + \beta_2 \text{Chômage}_i + \beta_3 \text{IDH}_i + \beta_4 \text{Urbanisation}_i + \epsilon_i,\quad i=1,\dots,n. $$ où l'on présuppose que les $\epsilon_i$ sont i.i.d. $N(0,1)$ pour tout $i=1,\ldots,n$ ($n$ étant la taille de l'échantillon).
+
+\medskip
+
+La régression multiple met en relation le niveau de criminalité avec le PIB, le taux de chômage, l’IDH et le taux d’urbanisation.
+
+
+Table: Statistiques du modèle de régression linéaire multiple
+
+| Variance_Y|      EQM|        R2|p_value_globale    |
+|----------:|--------:|---------:|:------------------|
+|   1.264029| 1.058425| 0.1626578|0.0000000000726757 |
+
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-26-1.pdf)<!-- --> 
+
+Cela signifie que le modèle explique environ 16 % de la variance de la criminalité. Le pouvoir explicatif du modèle reste donc modéré mais limité, ce qui indique que la criminalité dépend également d’autres facteurs non inclus dans la régression.
+
+On observe que le PIB a un coefficient très faible dans le modèle. Cela s’explique probablement par une forte corrélation entre le PIB et l’IDH. L’IDH capte en effet une grande partie de l’information liée au niveau de développement, ce qui réduit l’effet propre du PIB dans la régression.
+
+Le test global est toutefois significatif (p-value très faible), ce qui confirme que le modèle est globalement pertinent.
+
+Le [nuage de points des résidus](#nuageReg), tous groupes confondus, est centré autour de 0 et ne présente pas de structure particulière. Cela indique que l’ajustement linéaire est pertinent et que le modèle est globalement bien spécifié
 
 # Interprétation — Résolution de l’enquête
 
-Placer les résultats que vous avez obtenus dans le chapitre précédent en perspective par rapport au problème étudié.
+Au terme de l’enquête menée sur les déterminants de la criminalité organisée à l’échelle internationale, plusieurs éléments clés ont pu être mis en évidence. 
+
+Dans un premier temps, l’analyse exploratoire a mis en évidence une forte hétérogénéité des niveaux de criminalité entre les pays et les régions du monde, suggérant que le phénomène étudié dépend fortement du contexte géographique et structurel.
+
+L’étude des corrélations a ensuite permis d’identifier des relations différenciées entre les variables explicatives et la criminalité :
+
+-   L’IDH apparaît comme la variable la plus fortement liée à la criminalité, avec une corrélation négative modérée et statistiquement significative en 2017 comme en 2023. Cela indique que les pays les plus développés tendent à présenter des niveaux de criminalité organisée plus faibles.
+
+-   Le PIB présente également une corrélation négative significative, suggérant que la richesse économique joue un rôle dans la réduction de la criminalité.
+
+-   L’urbanisation montre une relation négative faible mais significative, indiquant un effet potentiel mais limité.
+
+-   En revanche, le taux de chômage ne présente aucune corrélation significative, ce qui ne permet pas de conclure à une relation linéaire entre chômage et criminalité dans notre échantillon.
+
+Ces résultats sont confirmés par les modèles de régression :
+
+-   La régression linéaire simple met en évidence un effet significatif de l’IDH, bien que son pouvoir explicatif reste limité (R² approximativement 11 %).
+
+-   La régression multiple améliore légèrement ce pouvoir explicatif (R² approximativement 16 %), tout en confirmant que la criminalité dépend d’un ensemble de facteurs et non d’une seule variable.
+
+Par ailleurs, l’ANOVA réalisée selon l’année montre l’absence de différence significative entre 2017 et 2023, ce qui suggère une certaine stabilité globale du phénomène sur la période étudiée.
+
+Enfin, l’analyse géographique à travers les cartes confirme que la criminalité organisée présente une distribution spatiale marquée, avec des disparités importantes entre régions et des évolutions non uniformes selon les pays.
+
+Ainsi, l’ensemble des résultats converge vers l’idée que le niveau de développement humain constitue l’un des déterminants les plus pertinents de la criminalité organisée, tout en soulignant que d’autres facteurs non observés dans cette étude interviennent également.
 
 # Conclusion — Verdict {.label:ccl}
 
-Quelles sont les conclusions principales? Quelles sont vos recommandations pour le commanditaire? Quelles analyses subséquentes pourraient être faites dans le futur?
+Ce projet avait pour objectif d’analyser dans quelle mesure les facteurs socio-économiques influencent le niveau de criminalité organisée à l’échelle internationale.
+
+Les résultats obtenus montrent que l’Indice de Développement Humain (IDH) constitue le facteur le plus convaincant parmi ceux étudiés, avec une relation négative significative : plus un pays est développé, plus son niveau de criminalité organisée tend à être faible.
+
+Le PIB et l’urbanisation présentent également une influence, bien que plus modérée, tandis que le taux de chômage ne semble pas jouer un rôle significatif dans le cadre de cette étude.
+
+Toutefois, les modèles statistiques utilisés présentent un pouvoir explicatif limité, ce qui indique que la criminalité organisée dépend de nombreux autres facteurs non pris en compte ici, tels que des variables politiques, institutionnelles ou culturelles.
 
 \bigskip
 
-On attend de vous deux types de perspectives : des perspectives à court terme pour améliorer rapidement votre approche et des perspectives à plus long terme qu'elles soient liées à la science des données ou au domaine métier pour lequel vous avez travaillé.
+Plusieurs limites doivent être soulignées :
+
+-   Le nombre d’années étudiées est restreint (2017 et 2023), ce qui limite l’analyse temporelle
+
+-   Les données sont agrégées à l’échelle des pays, ce qui peut masquer des disparités internes
+
+-   Certaines variables explicatives importantes sont absentes (corruption, stabilité politique, etc.)
+
+Des difficultés techniques ont été rencontrées, notamment lors de la fusion des bases de données (harmonisation des codes ISO) et lors de la réalisation des cartes (problème de correspondance des identifiants pays)
 
 \bigskip
 
-Lister également les difficultés rencontrées dans la partie BD (e.g., taille de la base, manque de données, ...) et dans la partie statistique.
+À court terme, le projet pourrait être amélioré en :
 
-# Bibliographie {.unnumbered}
+-   intégrant davantage d’années pour analyser les évolutions dans le temps
+
+-   ajoutant de nouvelles variables explicatives
+
+-   affinant les analyses par région
+
+À plus long terme, il serait intéressant de :
+
+-   développer des modèles plus complexes (machine learning, clustering)
+
+-   intégrer des données institutionnelles et politiques
+
+-   analyser la criminalité à une échelle plus fine (régionale ou locale)
+
+En conclusion, ce travail met en évidence que la criminalité organisée est un phénomène complexe et multifactoriel, dont l’explication ne peut reposer sur une seule variable.
+
+Cependant, le niveau de développement humain apparaît comme un indicateur clé, offrant une piste pertinente pour mieux comprendre et potentiellement prévenir ce phénomène à l’échelle internationale
+
+# Bibliographie
+
+## Références méthodologiques
 
 ::: {#refs}
+**Baillargeon, S.** *springeR : Introduction aux analyses statistiques avec R*. Disponible sur : <https://biostatisticien.eu/springeR/livreR.pdf>
+
+**Datacamp.** *Linear Regression in R Tutorial*. Disponible sur : <https://www.datacamp.com/fr/tutorial/linear-regression-R>
+
+**Datacamp.** *How to Join Three Tables in SQL*. Disponible sur : <https://www.datacamp.com/tutorial/join-3-tables-sql>
+
+**Juba, T.** *Analyse bivariée avec le tidyverse*. Disponible sur : <https://juba.github.io/tidyverse/04-bivarie.html>
+
+**CRAN R Project.** *The Comprehensive R Archive Network*. Disponible sur : <https://cran.r-project.org/web/>
 :::
 
 \bibliographystyle{elsarticle-harv}
 \bibliography{references}
 
 # Annexes {.unnumbered}
-
-Il faut utiliser les annexes de façon judicieuse. C'est ici que l'on place des résultats trop volumineux pour apparaître dans le corps du rapport. Ou bien des résultats (e.g., graphiques) moins intéressants que les autres. Cela permet de limiter le nombre de pages du coeur du rapport, et d'ajouter des détails dans cette partie pour le lecteur désireux d'en savoir plus.
 
 ## **Codes** {.unnumbered}
 
@@ -803,48 +1011,25 @@ table_finale = table_finale.sort_values("nom_pays")
 table_finale.to_excel("BD_INDICATEURS.xlsx", index=False)
 ```
 
-## **Tables** {.unnumbered}
+## Analyses supplémentaires
 
-Si vous avez des tableaux supplémentaires, vous pouvez les ajouter ici.
+#### IDH par région
 
-Utiliser <https://www.tablesgenerator.com/markdown_tables> pour créer des tables Markdown simples, ou bien utiliser \LaTeX.
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-28-1.pdf)<!-- --> ![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-28-2.pdf)<!-- --> 
 
-1.  Table Markdown
+\medskip
 
-| Les tables |       sont       |   cool |
-|------------|:----------------:|-------:|
-| col 1 est  | alignée à gauche | \$1600 |
-| col 2 est  |     centrée      |   \$12 |
-| col 3 est  | alignée à droite |    \$1 |
+#### Régression linéaire simple : chômage {#regChomage}
 
-: une légende au-dessus du tableau. \label{tab7.1}
 
-Aligner les nombres de la troisième colonne sur la droite permet d'afficher les unités au-dessus des unités, les dizaines au-dessus des dizaines, etc. Il faut toujours privilégier cette présentation.
+|        R2|
+|---------:|
+| 0.0089006|
 
-\vspace{3em}
+À l’instar des autres variables, le taux de chômage apparaît comme la variable la moins corrélée à la criminalité parmi celles étudiées. Son coefficient de détermination (`R² = 0.0089006`) est très faible, ce qui montre qu’il explique très peu les variations observées lorsqu’il est considéré seul.
 
-2.  Table Latex
+\medskip
 
-\begin{table}[h]
-\centering
-\caption{une légende au-dessus du tableau}
-\label{tab7.1}
-\begin{tabular}{lcr}
-\hline
-Les tables & sont & cool \\
-\hline
-col 1 est & alignée à gauche & 1600 \\
-col 2 est & centrée & 12 \\
-col 3 est & alignée à droite & 1 \\
-\hline
-\end{tabular}
-\end{table}
+#### Annexe 8.2 : Ajustement linéaire pour la régression {#nuageReg}
 
-\textbf{Remarques}
-
-\begin{itemize}
-  \item \{lcr\} : gauche (l), centré (c), droite (r)
-  \item \verb|\caption| place la légende au-dessus
-  \item \verb|\label| permet de référencer le tableau (\verb|\ref{tab7.1}|)
-  \item Les nombres sont bien alignés à droite dans la 3\ieme{} colonne
-\end{itemize}
+![](scdon2-UPV-report-template_files/figure-latex/unnamed-chunk-30-1.pdf)<!-- --> 
